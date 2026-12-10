@@ -375,9 +375,11 @@ def main():
     if len(sys.argv) > 2:
         inpath, outpath = sys.argv[1], sys.argv[2]
     else:
-        names = [n for n in os.listdir('/input') if n.endswith('.in')]
-        inpath = '/input/' + names[0]
-        outpath = '/output/' + names[0][:-3] + '.out'
+        in_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+        out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+        names = [n for n in os.listdir(in_dir) if n.endswith('.in')]
+        inpath = in_dir + '/' + names[0]
+        outpath = out_dir + '/' + names[0][:-3] + '.out'
     with open(inpath, 'rb') as fh:
         data = fh.read()
     nums = list(map(int, data.split()))
